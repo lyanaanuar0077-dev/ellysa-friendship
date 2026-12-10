@@ -1,0 +1,6 @@
+  #p1 {
+    background-image: linear-gradient(rgba(255, 245, 247, 0.72), rgba(255, 209, 220, 0.78)), url('L1.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }

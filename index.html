@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendship Day - Pink & Maroon</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #ffd1dc, #800020); min-height: 100vh; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; }
+  @keyframes popUp { 0% { opacity: 0; transform: scale(0.6) translateY(40px); } 75% { opacity: 1; transform: scale(1.02) translateY(-5px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+  @keyframes terapung { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  
+  /* Animasi Kucing Hitam Melambai */
+  @keyframes lambaiTangan {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-28deg); }
+    50% { transform: rotate(10deg); }
+    75% { transform: rotate(-28deg); }
+  }
+  @keyframes badanGoyang {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  #p1 {
+    background-image: linear-gradient(rgba(255, 245, 247, 0.72), rgba(255, 209, 220, 0.78)), url('L1.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+
+  /* Animasi Bunga Jatuh Ke Bawah */
+  @keyframes bungaJatuh {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(480px) rotate(360deg); opacity: 0; }
+  }
+
+  .app { background: #fff5f7; border-radius: 20px; box-shadow: 0 15px 35px rgba(128,0,32,0.35); max-width: 800px; width: 100%; overflow: hidden; border: 3px solid #f48fb1; animation: popUp 0.8s ease-out forwards; }
+  input[type="radio"] { display: none; }
+  .nav { background: #800020; display: flex; justify-content: center; flex-wrap: wrap; padding: 12px; gap: 8px; position: relative; z-index: 5; }
+  .nav label { color: #ffd1dc; padding: 8px 18px; font-weight: bold; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+  .nav label:hover { background: rgba(255,255,255,0.15); }
+  #t1:checked ~ .nav label[for="t1"], #t2:checked ~ .nav label[for="t2"], #t3:checked ~ .nav label[for="t3"], #t4:checked ~ .nav label[for="t4"] { background: #f48fb1; color: #800020; }
+  .page { padding: 35px 25px; text-align: center; min-height: 360px; display: none; position: relative; overflow: hidden; }
+  #t1:checked ~ .pages #p1, #t2:checked ~ .pages #p2, #t3:checked ~ .pages #p3, #t4:checked ~ .pages #p4 { display: block; animation: popUp 0.5s ease-out forwards; }
+  
+  /* Lapisan Bunga Jatuh di Page 1 */
+  .flower-rain { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flower { position: absolute; top: -40px; font-size: 22px; animation: bungaJatuh linear infinite; user-select: none; }
+  .flower:nth-child(1) { left: 5%; animation-duration: 5.5s; animation-delay: 0s; font-size: 20px; }
+  .flower:nth-child(2) { left: 15%; animation-duration: 7s; animation-delay: 1.2s; font-size: 26px; }
+  .flower:nth-child(3) { left: 26%; animation-duration: 6s; animation-delay: 2.5s; font-size: 18px; }
+  .flower:nth-child(4) { left: 38%; animation-duration: 8s; animation-delay: 0.5s; font-size: 24px; }
+  .flower:nth-child(5) { left: 50%; animation-duration: 5.8s; animation-delay: 3s; font-size: 20px; }
+  .flower:nth-child(6) { left: 62%; animation-duration: 7.5s; animation-delay: 1.8s; font-size: 25px; }
+  .flower:nth-child(7) { left: 74%; animation-duration: 6.2s; animation-delay: 0.8s; font-size: 19px; }
+  .flower:nth-child(8) { left: 85%; animation-duration: 7.2s; animation-delay: 2.2s; font-size: 24px; }
+  .flower:nth-child(9) { left: 93%; animation-duration: 5.4s; animation-delay: 1.5s; font-size: 21px; }
+  .flower:nth-child(10) { left: 45%; animation-duration: 6.8s; animation-delay: 4s; font-size: 23px; }
+  .p1-content { position: relative; z-index: 2; }
+
+  h1 { color: #800020; margin-bottom: 10px; }
+  p { color: #4a0012; line-height: 1.6; max-width: 600px; margin: 0 auto 15px auto; }
+  .icon { font-size: 55px; display: inline-block; animation: terapung 2.5s infinite ease-in-out; }
+  
+  /* Gaya Kucing Hitam Melambai */
+  .black-cat-box { margin: 10px auto 20px; display: inline-block; animation: badanGoyang 2s infinite ease-in-out; }
+  .waving-paw { transform-origin: 78px 82px; animation: lambaiTangan 1.3s infinite ease-in-out; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+  .card { background: #fff; padding: 10px 10px 18px; border-radius: 10px; box-shadow: 0 5px 15px rgba(128,0,32,0.15); border-bottom: 4px solid #800020; }
+  .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; background: #fce4ec; }
+  .cap { margin-top: 10px; color: #800020; font-weight: bold; }
+  .video-box { max-width: 620px; margin: 15px auto 25px; background: #fff; padding: 12px; border-radius: 15px; box-shadow: 0 6px 18px rgba(128,0,32,0.18); border: 2px solid #f48fb1; }
+  .video-box video { width: 100%; border-radius: 10px; display: block; background: #000; max-height: 380px; }
+  .letter { background: #fff; border: 2px dashed #d81b60; border-radius: 15px; padding: 20px; max-width: 550px; margin: 0 auto 20px; text-align: left; color: #4a0012; line-height: 1.7; }
+  .btn { display: inline-block; background: #800020; color: #fff; border: 2px solid #f48fb1; padding: 10px 24px; font-weight: bold; border-radius: 25px; cursor: pointer; margin: 5px; transition: 0.3s; }
+  .btn:hover { background: #d81b60; transform: scale(1.05); }
+  #kejutan-btn { display: none; }
+  #kejutan-teks { display: none; margin: 15px auto 0; max-width: 500px; padding: 15px; background: #fce4ec; border-left: 5px solid #800020; border-radius: 8px; color: #800020; font-weight: bold; }
+  #kejutan-btn:checked ~ #kejutan-teks { display: block; animation: popUp 0.4s ease forwards; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <input type="radio" name="halaman" id="t1" checked>
+  <input type="radio" name="halaman" id="t2">
+  <input type="radio" name="halaman" id="t3">
+  <input type="radio" name="halaman" id="t4">
+
+  <div class="nav">
+    <label for="t1">1. First Page</label>
+    <label for="t2">2. Our Memory</label>
+    <label for="t3">3. Special For You</label>
+    <label for="t4">4. Notes</label>
+  </div>
+
+  <div class="pages">
+    <!-- PAGE 1 -->
+    <div id="p1" class="page">
+      <!-- Bunga Berguguran -->
+      <div class="flower-rain">
+        <span class="flower">🌸</span>
+        <span class="flower">🌺</span>
+        <span class="flower">🌷</span>
+        <span class="flower">💮</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🌹</span>
+        <span class="flower">🌷</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🌺</span>
+        <span class="flower">💮</span>
+      </div>
+
+      <div class="p1-content">
+        <div class="icon">🥂🌸</div>
+        <h1>Hello Princess Ellysa!</h1>
+        <p>Hai Ellysa Hazlin, Website kecil ni aku buatkan khas untuk meraikan friendship kita, terima kasih sebab selalu ada, I LOVE YOU VERY_VERY MUCH.</p>
+        
+        <!-- Kucing Hitam Melambai (SVG) -->
+        <div class="black-cat-box">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <path d="M35 95 Q10 85 18 65" stroke="#1e1e24" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <ellipse cx="60" cy="88" rx="25" ry="22" fill="#1e1e24"/>
+            <polygon points="35,45 42,18 58,36" fill="#1e1e24"/>
+            <polygon points="85,45 78,18 62,36" fill="#1e1e24"/>
+            <polygon points="39,42 43,24 54,36" fill="#f48fb1"/>
+            <polygon points="81,42 77,24 66,36" fill="#f48fb1"/>
+            <circle cx="60" cy="52" r="26" fill="#1e1e24"/>
+            <circle cx="50" cy="50" r="5" fill="#ffd54f"/>
+            <circle cx="70" cy="50" r="5" fill="#ffd54f"/>
+            <circle cx="51" cy="49" r="2" fill="#000"/>
+            <circle cx="71" cy="49" r="2" fill="#000"/>
+            <polygon points="57,57 63,57 60,60" fill="#f48fb1"/>
+            <path d="M55 62 Q60 66 65 62" stroke="#f48fb1" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="60" cy="73" r="4" fill="#800020"/>
+            <ellipse cx="43" cy="90" rx="7" ry="10" fill="#1e1e24" stroke="#333" stroke-width="1"/>
+            <g class="waving-paw">
+              <rect x="75" y="55" width="13" height="28" rx="6.5" fill="#1e1e24" stroke="#333" stroke-width="1"/>
+              <circle cx="81.5" cy="61" r="3" fill="#f48fb1"/>
+            </g>
+          </svg>
+        </div>
+        <br>
+        <label for="t2" class="btn">Our Memory ➡️</label>
+      </div>
+    </div>
+
+                  <!-- PAGE 2 -->
+    <div id="p2" class="page">
+      <h1>📸 Our Memory</h1>
+      <p>Our Little Moment Together.</p>
+
+<!-- Pemain Lagu -->
+      <div class="music-box">
+        <div class="music-title">🎵 Play untuk dengar lagu</div>
+        <audio controls loop>
+          <source src="music.mpeg" type="audio/mpeg">
+          Pelayar web anda tidak menyokong pemain audio.
+        </audio>
+      </div>
+      
+      <div class="gallery">
+        <!-- Gambar 1 -->
+        <div class="card">
+          <img src="L2.jpeg" alt="Kenangan 1">
+          <div class="cap">Our first pic together</div>
+        </div>
+
+        <!-- Gambar 2 -->
+        <div class="card">
+          <img src="L3.jpeg" alt="Kenangan 2">
+          <div class="cap">gi pantai mersing</div>
+        </div>
+
+        <!-- Gambar 3 -->
+        <div class="card">
+          <img src="L4.jpeg" alt="Kenangan 3">
+          <div class="cap">gi pantai rompin</div>
+        </div>
+
+        <!-- Gambar 4 -->
+        <div class="card">
+          <img src="L5.jpeg" alt="Kenangan 4">
+          <div class="cap">first lepak kat selangor</div>
+        </div>
+
+        <!-- Gambar 5 -->
+        <div class="card">
+          <img src="L6.jpeg" alt="Kenangan 5">
+          <div class="cap">duo gendut</div>
+        </div>
+
+        <!-- Gambar 6 -->
+        <div class="card">
+          <img src="L7.jpeg" alt="Kenangan 6">
+          <div class="cap">moment gembira</div>
+        </div>
+
+        <!-- Gambar 7 -->
+        <div class="card">
+          <img src="L8.jpeg" alt="Kenangan 7">
+          <div class="cap">Sentiasa Ada untuk satu sama lain</div>
+        </div>
+
+        <!-- Gambar 8 -->
+        <div class="card">
+          <img src="L9.jpeg" alt="Kenangan 8">
+          <div class="cap">Kenangan dekat ssb</div>
+        </div>
+
+        <!-- Gambar 9 -->
+        <div class="card">
+          <img src="L10.jpeg" alt="Kenangan 9">
+          <div class="cap">Bestfriend Till Jannah</div>
+        </div>
+      </div>
+
+      <label for="t1" class="btn">⬅️ First Page</label>
+      <label for="t3" class="btn">Special For You ➡️</label>
+    </div>
+
+    <!-- PAGE 3 (VIDEO SAHAJA) -->
+    <div id="p3" class="page">
+<h1>❤️❤️❤️Play the video❤️❤️❤️</h1>
+      <div class="video-box">
+        <video controls>
+          <source src="V1.mp4" type="video/mp4">
+          Pelayar web anda tidak menyokong paparan video ini.
+        </video>
+      </div>
+      <label for="t2" class="btn">⬅️ Our Memory</label>
+      <label for="t4" class="btn">Notes ➡️</label>
+    </div>
+
+   <!-- PAGE 4 -->
+    <div id="p4" class="page">
+      <h1>💌 Letter for my fav person</h1>
+      <div class="letter">
+        <strong>For My Beloved Bestfriend,</strong><br><br>
+        Isokay kalau kau rasa penat atau tertekan, and tak apa untuk rehat sekejap. Cuma jangan give up okay. Kau dah berjaya harungi macam-macam sebelum ni, and aku tahu kau boleh bertahan hingga habis poli. Aku sentiasa ada kalau kau perlukan seseorang untuk mendengar., i will be there for you anytime, tapi kalau tak angkat call tu sbb tido eh hehehe.<br><br>
+        <strong>— From Your Cutie Bestfriend</strong>
+      </div>
+      <input type="checkbox" id="kejutan-btn">
+      <label for="kejutan-btn" class="btn">🎁 Klik Secret text</label>
+      <label for="t1" class="btn">🔄 To First Page</label>
+      <div id="kejutan-teks">"duo doublechin, duo black&white, duo dibenci ramai, duo together until jannah AAMINNN!" 🌟🍷</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
